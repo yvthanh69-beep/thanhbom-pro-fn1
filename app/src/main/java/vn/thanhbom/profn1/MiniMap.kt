@@ -178,7 +178,7 @@ internal class MiniMap(private val ctx: Context) {
 
     private fun zoomBy(delta: Int) {
         val cur = web.url.orEmpty()
-        val m = Regex("@([\d.-]+),([\d.-]+),(\\d+)").find(cur)
+        val m = Regex("""@([\d.-]+),([\d.-]+),(\d+)""").find(cur)
         if (m != null) {
             val lat = m.groupValues[1].toDoubleOrNull() ?: lastLat
             val lng = m.groupValues[2].toDoubleOrNull() ?: lastLng
